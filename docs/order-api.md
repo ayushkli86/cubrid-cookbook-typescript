@@ -102,6 +102,8 @@ npm run build
 npm start
 ```
 
+The HTTP listener uses `PORT` (default `3000`). If set, it must contain a decimal integer from `1` through `65535`; startup rejects empty, fractional, non-numeric, zero and out-of-range values before creating the database pool.
+
 Skip `npm run migrate`: the tables already exist. In another terminal, place an order and read it back:
 
 ```sh

@@ -8,6 +8,9 @@ for (const p of [driver, adapter]) {
   console.log(`${p.name}@${p.version} (${p.source}): ${p.fixed ? "fixes required" : "documented gaps expected"}`);
 }
 
+// This parser is deliberately tested before any example opens a CUBRID pool.
+runTest("dist/tests/server-port.test.mjs");
+
 const compiler = spawnSync(process.execPath, ["node_modules/typescript/bin/tsc", "-p", "tsconfig.cjs.json"],
   { encoding: "utf8" });
 if (compiler.error) throw compiler.error;
@@ -38,6 +41,12 @@ function run(file) {
   const result = spawnSync(process.execPath, [file], {
     stdio: "inherit", env: { ...process.env, COOKBOOK_PROFILE: profile },
   });
+  if (result.error) throw result.error;
+  assert.equal(result.status, 0, file);
+}
+
+function runTest(file) {
+  const result = spawnSync(process.execPath, ["--test", file], { stdio: "inherit" });
   if (result.error) throw result.error;
   assert.equal(result.status, 0, file);
 }

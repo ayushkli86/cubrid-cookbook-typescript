@@ -62,7 +62,7 @@ A successful write returns HTTP 201 and `{"id":3}`. Sending the same request aga
 
 Stop the API with Ctrl+C. Remove the disposable database with `docker rm -f cookbook-db` when finished.
 
-Configuration defaults to `CUBRID_HOST=127.0.0.1`, `CUBRID_PORT=33000`, `CUBRID_DATABASE=testdb`, `CUBRID_USER=dba`, an empty `CUBRID_PASSWORD`, and HTTP `PORT=3000`. The driver uses `timezone: "utc"` so the DATETIME seed reads consistently across process time zones.
+Configuration defaults to `CUBRID_HOST=127.0.0.1`, `CUBRID_PORT=33000`, `CUBRID_DATABASE=testdb`, `CUBRID_USER=dba`, an empty `CUBRID_PASSWORD`, and HTTP `PORT=3000`. An explicit `PORT` must be a decimal integer from 1 through 65535; invalid values stop startup before the database pool is created. The driver uses `timezone: "utc"` so the DATETIME seed reads consistently across process time zones.
 
 ## Recipes
 
